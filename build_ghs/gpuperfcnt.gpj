@@ -1,0 +1,34 @@
+#!gbuild
+
+# macros needed by BSP
+macro __OS_DIR=%expand_path(../../integrity-bsp/imx8_bsp)	# path to imx_bsp, modify if needed
+macro __GPU_DIR=%expand_path(../../gpu-viv6-ghs)	# path to GPU driver source code, modify if needed
+
+macro __BSP_NAME=platform-imx8
+macro __ARCH_NAME=arm64
+macro __HAL_INC_DIR=$__GPU_DIR/driver/hal/inc
+
+macro __WORKDIR=%expand_path(.)
+macro __BUILD_DIR=%expand_path(.)
+macro __BIN_DIR=${__BUILD_DIR}/bin-${__CURRCFG}
+
+# GHS currently has no Debug FS support
+macro NO_DEBUGFS=1
+
+defineConfig ("Debug"           "DEBUG"     "${__OS_DIR}/target/configs/npw_dbg.gpc")
+defineConfig ("Checked"         "CHECKED"   "${__OS_DIR}/target/configs/npw_chk.gpc")
+defineConfig ("Coverage"        "COVERAGE"  "${__OS_DIR}/target/configs/npw_cov.gpc")
+defineConfig ("Release"         "RELEASE"   "${__OS_DIR}/target/configs/npw_rel.gpc")
+
+primaryTarget=arm64_integrity.tgt
+#component top_level_project
+[Project]
+	-os_dir=$(__OS_DIR)
+	-gnu99
+	-DINTEGRITY
+	-D__VSI_HAL__
+	{NO_DEBUGFS==1} -D NO_DEBUGFS
+
+	--signed_fields
+
+libgpuperfcnt.gpj		[Library]

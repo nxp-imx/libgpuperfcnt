@@ -1,0 +1,27 @@
+#!gbuild
+
+macro __SRC_DIR=%expand_path(../src)
+macro __INC_DIR=%expand_path(../include)
+
+[Library]
+        :sourceDir=$(__SRC_DIR)
+	-I$(__INC_DIR)
+	-I$(__HAL_INC_DIR)
+
+gpuperfcnt/gpuperfcnt.c
+gpuperfcnt/gpuperfcnt.h
+gpuperfcnt/gpuperfcnt_log.h
+
+{NO_DEBUGFS==0} gpuperfcnt/gpuperfcnt_debugfs.c
+{NO_DEBUGFS==0} gpuperfcnt/gpuperfcnt_debugfs.h
+
+gpuperfcnt/gpuperfcnt_vivante.c
+gpuperfcnt/gpuperfcnt_vivante.h
+
+vivante/gpuperfcnt_vivante.h
+
+vivante/vivante.c
+vivante/vivante.h
+
+vivante/vivante_profiler.c
+vivante/vivante_profiler.h

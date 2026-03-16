@@ -1,0 +1,14 @@
+NXP Software Content Register
+
+--------------------------------------------
+
+Package:                   libgpuperfcnt.git
+Outgoing License:          BSD 3-clause "New" or "Revised" License
+License File:              COPYING
+Package Category:          Graphics
+Type of content:           Source code
+Description and comments:  Library to retrieve GPU performance information
+Release Location:          https://github.com/nxp-imx/libgpuperfcnt
+Origin:                    NXP (BSD-3-Clause)
+
+--------------------------------------------

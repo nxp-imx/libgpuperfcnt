@@ -1,0 +1,11 @@
+prefix=@MYDESTDIR@@CMAKE_INSTALL_PREFIX@
+exec_prefix=${prefix}
+includedir=${prefix}/include
+libdir=${exec_prefix}/lib
+
+Name: libgpuperfcnt
+Description: Abstraction library used to retrieve HW counter values, and
+registers from Vivante/VSI GPU drivers.
+Version: @GPUPERFCNT_VERSION_STRING@
+Cflags: -I${includedir}
+Libs: -L${libdir} -lgpuperfcnt

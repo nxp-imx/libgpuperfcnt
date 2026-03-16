@@ -1,0 +1,35 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2026-03-13T02:19:29Z",
+    "creators": [
+      "Organization: NXP"
+    ],
+    "licenseListVersion": "3.26"
+  },
+  "name": "libgpuperfcnt-release",
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://nxp.com/spdx/99e7b473-e7b6-4e84-90bf-8a5ea13d1bbb",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-package-99e7b473-e7b6-4e84-90bf-8a5ea13d1bbb",
+      "name": "libgpuperfcnt",
+      "versionInfo": "release",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: NXP",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-99e7b473-e7b6-4e84-90bf-8a5ea13d1bbb"
+    }
+  ]
+}
