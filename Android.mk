@@ -1,4 +1,3 @@
-ifneq ($(PREBUILT_FSL_IMX_GPU),true)
 LOCAL_PATH := $(call my-dir)
 
 include $(CLEAR_VARS)
@@ -6,8 +5,8 @@ include $(CLEAR_VARS)
 LOCAL_MODULE := libgpuperfcnt
 
 LOCAL_C_INCLUDES += \
-  $(TOP)/vendor/nxp-private/libgpuperfcnt/include \
-  $(TOP)/vendor/nxp-private/gpu-viv6/driver/hal/inc
+  $(LOCAL_PATH)/include \
+  $(FSL_PROPRIETARY_PATH)/fsl-proprietary/include/hal/inc
 
 LOCAL_CFLAGS += \
   -D__VSI_HAL__ \
@@ -27,7 +26,12 @@ LOCAL_SRC_FILES := \
   src/vivante/vivante_profiler.c
 
 # MALI_GPU: 1 for imx95, 0 for imx8
+ifeq ($(BOARD_SOC_CLASS),IMX8)
 MALI_GPU ?= 0
+else ifeq ($(BOARD_SOC_CLASS),IMX9)
+MALI_GPU ?= 1
+endif
+
 ifeq ($(MALI_GPU), 1)
 LOCAL_CFLAGS += -DHAVE_GPU_MALI=1
 endif
@@ -35,4 +39,3 @@ endif
 LOCAL_VENDOR_MODULE  := true
 LOCAL_MODULE_TAGS    := optional
 include $(BUILD_STATIC_LIBRARY)
-endif
