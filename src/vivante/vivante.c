@@ -1028,6 +1028,8 @@ vivante_debugfs_get_current_clients(struct vivante_debugfs_client *clients, cons
 
 		/* it could be we have garbage in clients */
 		if (err != 2) {
+			if (client->name)
+				free(client->name);
 			free(client);
 			continue;
 		}
