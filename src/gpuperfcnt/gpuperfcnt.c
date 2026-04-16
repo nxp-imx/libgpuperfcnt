@@ -20,9 +20,11 @@ perf_init(struct perf_ops *perf_ops)
 	struct perf_device *dev;
 
 	dev = malloc(sizeof(*dev));
-	memset(dev, 0, sizeof(*dev));
 	if (!dev)
 		return NULL;
+
+	memset(dev, 0, sizeof(*dev));
+
 
 	dev->ops = perf_ops;
 	return dev;

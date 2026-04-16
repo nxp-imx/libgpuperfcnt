@@ -237,6 +237,7 @@ debugfs_reopen(FILE *stream, const char *mode)
 {
 	struct debugfs_t *debugfs = debugfs_init();
 	
+	assert(debugfs != NULL);
 	assert(freopen(debugfs->path, mode, stream) != NULL);
 }
 

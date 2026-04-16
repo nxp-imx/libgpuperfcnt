@@ -462,6 +462,7 @@ vivante_get_debugfs_info(struct vivante_conn *conn, const char *path)
 		file = fopen(path, "r");
 	}
 
+	assert(file != NULL);
 	while ((fgets(buf, 1024, file)) != NULL) {
 		int err;
 		char *line = buf;
@@ -482,6 +483,8 @@ vivante_get_debugfs_info(struct vivante_conn *conn, const char *path)
 
 			if (conn->info == NULL) {
 				conn->info = malloc(sizeof(struct vivante_debugfs_gpu_info));
+
+				assert(conn->info != NULL);
 				memset(conn->info, 0, sizeof(struct vivante_debugfs_gpu_info));
 			}
 
@@ -938,6 +941,8 @@ vivante_debugfs_get_current_ctx(struct vivante_debugfs_client *client, const cha
 			if (no) {
 				if (client->ctx == NULL) {
 					client->ctx = malloc(sizeof(uint32_t) * 10);
+
+					assert(client->ctx != NULL);
 					memset(client->ctx, 0, sizeof(uint32_t) * 10);
 				}
 
@@ -1017,6 +1022,8 @@ vivante_debugfs_get_current_clients(struct vivante_debugfs_client *clients, cons
 		int err;
 
 		client = malloc(sizeof(*client));
+
+		assert(client != NULL);
 		memset(client, 0, sizeof(*client));
 
 #if defined __QNXTO__ || defined __QNX__
@@ -1382,6 +1389,7 @@ __vivante_get_hw_info(struct perf_hw_info *hw_info, struct perf_device *dev)
 
 		struct perf_hw_info *h_info = malloc(sizeof(*h_info));
 
+		assert(h_info != NULL);
 		h_info->model = iter->model;
 		h_info->id = iter->id;
 		h_info->product = iter->product;
