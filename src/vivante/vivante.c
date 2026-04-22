@@ -1114,6 +1114,7 @@ vivante_get_contexts(uint32_t **ctxs, uint32_t *ctx_no, uint32_t pid, struct viv
 			for (uint32_t i = 0; i < client->ctx_no; i++) {
 				/* in case we run over */
 				assert(i <= MAX_CONTEXTS_NR);
+				assert(client->ctx != NULL);
 				__ctxs[i] = client->ctx[i]; 
 				fprintf(stdout, "Added ctx %u\n", __ctxs[i]);
 			}
