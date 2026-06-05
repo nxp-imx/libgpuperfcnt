@@ -2,23 +2,23 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2026-03-13T02:19:29Z",
+    "created": "2026-06-02T03:44:02Z",
     "creators": [
       "Organization: NXP"
     ],
     "licenseListVersion": "3.26"
   },
-  "name": "libgpuperfcnt-release",
+  "name": "libgpuperfcnt-lf-6.18.20-2.0.0",
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://nxp.com/spdx/99e7b473-e7b6-4e84-90bf-8a5ea13d1bbb",
+  "documentNamespace": "https://nxp.com/spdx/a9d87bec-3e40-4bc9-a385-ea48b495e472",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-99e7b473-e7b6-4e84-90bf-8a5ea13d1bbb",
+      "SPDXID": "SPDXRef-package-a9d87bec-3e40-4bc9-a385-ea48b495e472",
       "name": "libgpuperfcnt",
-      "versionInfo": "release",
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "downloadLocation": "NOASSERTION",
+      "versionInfo": "lf-6.18.20-2.0.0",
+      "licenseConcluded": "(BSD-3-Clause)",
+      "licenseDeclared": "(BSD-3-Clause)",
+      "downloadLocation": "https://github.com/nxp-imx/libgpuperfcnt.git -b lf-6.18.20-2.0.0",
       "originator": "Organization: NXP",
       "supplier": "NOASSERTION",
       "externalRefs": [],
@@ -29,7 +29,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-99e7b473-e7b6-4e84-90bf-8a5ea13d1bbb"
+      "relatedSpdxElement": "SPDXRef-package-a9d87bec-3e40-4bc9-a385-ea48b495e472"
     }
   ]
 }
