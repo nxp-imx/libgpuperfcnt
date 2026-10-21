@@ -513,7 +513,7 @@ vivante_get_debugfs_info(struct vivante_conn *conn, const char *path)
 		}
 
 		char *name = calloc(512, sizeof(char));
-		err = sscanf(line, "%[a-zA-Z0-9-]s", name);
+		err = sscanf(line, "%511[a-zA-Z0-9-]s", name);
 		(void) err;
 
 		/* we got a valid name */
@@ -895,7 +895,7 @@ vivante_debugfs_get_current_ctx(struct vivante_debugfs_client *client, const cha
 			uint32_t pid, err;
 
 			char *name = calloc(512, sizeof(char));
-			err = sscanf(line, "Process: %d   %[a-zA-Z0-9-]s\n", &pid, name);
+			err = sscanf(line, "Process: %d   %511[a-zA-Z0-9-]s\n", &pid, name);
 
 			if (name && err == 2) {
 				if (client->pid == pid &&
@@ -1028,7 +1028,7 @@ vivante_debugfs_get_current_clients(struct vivante_debugfs_client *clients, cons
 
 #if defined __QNXTO__ || defined __QNX__
 		client->name = malloc(sizeof(char) * 512);
-		err = sscanf(line, "%d  %[a-zA-Z0-9-]s\n", &client->pid, client->name);
+		err = sscanf(line, "%d  %511[a-zA-Z0-9-]s\n", &client->pid, client->name);
 #else
 		err = sscanf(line, "%u     %ms", &client->pid, &client->name);
 #endif
